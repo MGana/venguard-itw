@@ -1,5 +1,6 @@
 const path = require('path')
 const { defineConfig } = require('@playwright/test')
+require('dotenv').config()
 
 const storageState = process.env.GITHUB_STORAGE_STATE
   ? path.resolve(process.env.GITHUB_STORAGE_STATE)
@@ -14,7 +15,7 @@ module.exports = defineConfig({
     baseURL: 'https://github.com',
     headless: true,
     viewport: { width: 1280, height: 720 },
-    storageState,
+    storageState : storageState,
   },
   reporter: [['list']],
 })
